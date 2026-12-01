@@ -21,7 +21,9 @@ ADMIN_USER="${ADMIN_USER:-zorin-it}"                 # user Ansible SSH vào
 SSH_PORT="${SSH_PORT:-22}"
 LAN_ALLOW_FROM="${LAN_ALLOW_FROM:-192.168.1.0/24}"   # dải được SSH / RDP (ufw)
 TIMEZONE="${TIMEZONE:-Asia/Ho_Chi_Minh}"
-INSTALL_CHROME="${INSTALL_CHROME:-yes}"
+# Chrome do Ansible cài lúc Setup máy mới (chép gói từ server Ansible qua LAN, tasks/chrome.yml) - khỏi tải
+# ~150 MB từ Google trên mỗi máy. Máy không qua Ansible: INSTALL_CHROME=yes
+INSTALL_CHROME="${INSTALL_CHROME:-no}"
 INSTALL_UNIKEY="${INSTALL_UNIKEY:-yes}"
 ENABLE_XRDP="${ENABLE_XRDP:-yes}"
 ENABLE_UFW="${ENABLE_UFW:-yes}"
